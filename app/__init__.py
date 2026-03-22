@@ -1,0 +1,2 @@
+"""Agentic analytics demo application."""
+

@@ -1,0 +1,16 @@
+.pytest_cache/
+__pycache__/
+.coverage
+.venv/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.pyc
+postgres_data/
+dbt/target/
+dbt/logs/
+dbt/packages/
+app.db
+artifacts/
+scripts/demo_video/node_modules/

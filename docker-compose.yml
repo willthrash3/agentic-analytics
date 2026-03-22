@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agentic_analytics
+      POSTGRES_PASSWORD: demo
+      POSTGRES_USER: demo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d agentic_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AUTO_REFRESH_SECONDS: "60"
+      APP_BASE_URL: "http://localhost:8000"
+      DATABASE_URL: "postgresql+psycopg://demo:demo@postgres:5432/agentic_analytics"
+      DBT_PROFILES_DIR: "/workspace/dbt"
+      DB_HOST: "postgres"
+      DB_NAME: "agentic_analytics"
+      DB_PASSWORD: "demo"
+      DB_PORT: "5432"
+      DB_SCHEMA: "public"
+      DB_USER: "demo"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      RAW_DATABASE_URL: "postgresql://demo:demo@postgres:5432/agentic_analytics"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: >
+      sh -lc "python -m scripts.seed_demo && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  postgres_data:

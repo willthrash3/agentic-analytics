@@ -1,0 +1,15 @@
+This is Watchtower, an agentic analytics demo built on a dbt semantic layer with deterministic monitoring and approval gated actions.
+
+On the left, the ranked insight list surfaces the highest severity KPI changes. Selecting the support ticket spike reveals the KPI chart, the expected baseline band, and the confidence of the anomaly.
+
+The driver panel explains which business slices created the delta, while the narrative stays grounded in evidence and separates factual observations from hypotheses.
+
+Because recommendations are controlled by policy, the system proposes a deterministic playbook action but does nothing until a human approves it.
+
+Here, the operator approves a checkout remediation for the affected west paid search electronics slice.
+
+After approval, the demo injects a future week of data and measures the outcome. This recording skips the reseed wait and jumps to the updated state.
+
+Now the recommendation is marked implemented, the action history compares expected and observed impact, and the effectiveness panel rolls that result into a running score that influences future recommendations.
+
+The result is an end to end analytics loop: semantic KPI discovery, anomaly detection, explainable root cause analysis, approval gated actioning, and measured post action learning.

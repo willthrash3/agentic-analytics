@@ -1,0 +1,49 @@
+rules:
+  - id: checkout-recovery
+    metrics: ["support_tickets"]
+    direction: increase
+    driver_patterns:
+      region: west
+      channel: paid_search
+      product_category: electronics
+    action_type: repair-checkout-flow
+    outcome_metric: support_tickets
+    title: Repair the west paid-search electronics checkout path
+    description: Pause the affected paid search landing flow, restore the checkout path, and shift demand to the stable checkout entry until validation passes.
+    approvals_required: ["growth_manager", "product_manager"]
+    expected_impact:
+      unit: count
+      fraction_of_gross_impact: 0.6
+      benefit_direction: down
+  - id: defect-quarantine
+    metrics: ["returns_count"]
+    direction: increase
+    driver_patterns:
+      channel: marketplace
+      product_category: home
+      fulfillment_mode: expedited
+    action_type: quarantine-defective-skus
+    outcome_metric: returns_count
+    title: Quarantine the defective marketplace home SKUs
+    description: Pause the affected home listings, block new expedited marketplace allocation, and reroute demand to inventory that cleared QA.
+    approvals_required: ["operations_manager", "merchandising_manager"]
+    expected_impact:
+      unit: count
+      fraction_of_gross_impact: 0.65
+      benefit_direction: down
+  - id: shipping-reroute
+    metrics: ["gross_margin"]
+    direction: decrease
+    driver_patterns:
+      region: south
+      customer_segment: enterprise
+      fulfillment_mode: expedited
+    action_type: reroute-rush-shipments
+    outcome_metric: gross_margin
+    title: Reroute south enterprise rush shipments
+    description: Move rush enterprise shipments to the lower-cost carrier lane and require finance sign-off before additional expedited orders ship.
+    approvals_required: ["finance_manager", "operations_manager"]
+    expected_impact:
+      unit: usd
+      fraction_of_gross_impact: 0.55
+      benefit_direction: up

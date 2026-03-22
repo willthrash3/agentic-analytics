@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agentic Analytics Watchtower</title>
+    <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Agentic Analytics</p>
+                <h1>Watchtower</h1>
+                <p class="hero-copy">Semantic KPIs, deterministic monitoring, explainable drivers, and approval-gated actions in one demo loop.</p>
+            </div>
+            <div class="hero-controls">
+                <label class="actor-box">
+                    <span>Actor</span>
+                    <input id="actor-input" type="text" value="demo.operator">
+                </label>
+                <button id="refresh-button" class="primary">Run Monitor</button>
+                <button id="inject-button" class="secondary">Inject Future Week</button>
+                <button id="reset-button" class="ghost">Reset Demo</button>
+            </div>
+        </header>
+        <div id="status-banner" class="status-banner" hidden>Ready.</div>
+
+        <main class="layout">
+            <aside class="panel insights-panel">
+                <div class="panel-header">
+                    <h2>Ranked Insights</h2>
+                    <span id="insight-count" class="badge">0</span>
+                </div>
+                <div id="insight-list" class="insight-list"></div>
+            </aside>
+
+            <section class="detail-column">
+                <section class="panel kpi-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="metric-title">No insight selected</h2>
+                            <p id="metric-subtitle" class="muted"></p>
+                        </div>
+                        <div class="metric-stats">
+                            <div>
+                                <span class="metric-label">Actual</span>
+                                <strong id="actual-value">—</strong>
+                            </div>
+                            <div>
+                                <span class="metric-label">Expected</span>
+                                <strong id="expected-value">—</strong>
+                            </div>
+                            <div>
+                                <span class="metric-label">Impact</span>
+                                <strong id="impact-value">—</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="chart-container" class="chart-frame"></div>
+                </section>
+
+                <section class="two-up">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Drivers</h2>
+                        </div>
+                        <div id="drivers-list" class="driver-list"></div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Narrative</h2>
+                        </div>
+                        <div id="narrative-box" class="narrative-box"></div>
+                    </section>
+                </section>
+
+                <section class="two-up">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Recommendations</h2>
+                        </div>
+                        <div id="recommendations-box" class="recommendations-box"></div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Action History</h2>
+                        </div>
+                        <div id="history-box" class="history-box"></div>
+                    </section>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Effectiveness</h2>
+                    </div>
+                    <div id="effectiveness-box" class="effectiveness-box"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

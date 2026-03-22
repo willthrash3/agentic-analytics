@@ -1,0 +1,12 @@
+agentic_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: "{{ env_var('DB_PORT', '5432') | int }}"
+      user: "{{ env_var('DB_USER', 'demo') }}"
+      password: "{{ env_var('DB_PASSWORD', 'demo') }}"
+      dbname: "{{ env_var('DB_NAME', 'agentic_analytics') }}"
+      schema: "{{ env_var('DB_SCHEMA', 'public') }}"
+      threads: 4

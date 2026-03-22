@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: fct_daily_commerce
+    description: Daily grain commerce fact table for the watchtower demo.
+    semantic_model:
+      enabled: true
+      name: commerce_watchtower
+      agg_time_dimension: metric_date
+    columns:
+      - name: row_id
+        entity:
+          type: primary
+          name: daily_record
+      - name: metric_date
+        dimension:
+          type: time
+        granularity: day
+      - name: region
+        dimension:
+          type: categorical
+      - name: channel
+        dimension:
+          type: categorical
+      - name: product_category
+        dimension:
+          type: categorical
+      - name: customer_segment
+        dimension:
+          type: categorical
+      - name: fulfillment_mode
+        dimension:
+          type: categorical
+      - name: device_type
+        dimension:
+          type: categorical
+    metrics:
+      - name: revenue
+        description: Gross merchandise revenue.
+        type: simple
+        label: Revenue
+        agg: sum
+        expr: revenue
+      - name: orders
+        description: Count of placed orders.
+        type: simple
+        label: Orders
+        agg: sum
+        expr: orders
+      - name: sessions
+        description: Site sessions.
+        type: simple
+        label: Sessions
+        agg: sum
+        expr: sessions
+      - name: cost
+        description: Direct fulfillment and product cost.
+        type: simple
+        label: Cost
+        agg: sum
+        expr: cost
+      - name: returns_count
+        description: Returned orders.
+        type: simple
+        label: Returns
+        agg: sum
+        expr: returns_count
+      - name: support_tickets
+        description: Support contacts associated with orders.
+        type: simple
+        label: Support Tickets
+        agg: sum
+        expr: support_tickets
+      - name: gross_margin
+        description: Revenue less direct cost.
+        type: derived
+        label: Gross Margin
+        expr: revenue - cost
+        input_metrics:
+          - name: revenue
+            alias: revenue
+          - name: cost
+            alias: cost
+      - name: conversion_rate
+        description: Orders divided by sessions.
+        type: ratio
+        label: Conversion Rate
+        numerator: orders
+        denominator: sessions
+      - name: return_rate
+        description: Returns divided by orders.
+        type: ratio
+        label: Return Rate
+        numerator: returns_count
+        denominator: orders
+      - name: support_ticket_rate
+        description: Support tickets divided by orders.
+        type: ratio
+        label: Support Ticket Rate
+        numerator: support_tickets
+        denominator: orders
+      - name: average_order_value
+        description: Revenue divided by orders.
+        type: ratio
+        label: Average Order Value
+        numerator: revenue
+        denominator: orders
